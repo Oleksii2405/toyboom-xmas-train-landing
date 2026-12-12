@@ -210,32 +210,74 @@ h2.section-title {
   color: var(--white);
   margin-bottom: 16px;
 }
-.price-block .discount-badge {
-  position: absolute;
-  top: -12px;
-  right: 18px;
+.price-compare {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.price-compare-col { flex: 1; text-align: center; }
+.price-compare-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.2);
+}
+.price-compare-label {
+  display: block;
+  font-size: 12.5px;
+  opacity: .8;
+  margin-bottom: 6px;
+}
+.price-compare-label-new {
+  display: inline-block;
   background: var(--yellow);
   color: var(--blue-dark);
-  font-family: var(--font-head);
   font-weight: 800;
-  font-size: 14px;
-  padding: 6px 14px;
+  opacity: 1;
+  padding: 3px 10px;
   border-radius: 999px;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  margin-bottom: 8px;
 }
-.price-block .price-label { font-size: 13px; opacity: .85; line-height: 1.4; display: block; max-width: 85%; }
-.price-block .price-value {
+.price-compare-amount {
+  display: block;
   font-family: var(--font-head);
-  font-size: 34px;
   font-weight: 800;
-  margin: 6px 0 14px;
 }
-.price-block .price-value .price-old {
-  font-size: 18px;
-  font-weight: 700;
+.price-compare-old {
+  font-size: 20px;
   opacity: .65;
   text-decoration: line-through;
-  margin-left: 4px;
+}
+.price-compare-new { font-size: 32px; }
+
+.promo-timer { margin-top: 18px; text-align: center; }
+.promo-timer-label {
+  font-size: 13px;
+  opacity: .85;
+  margin: 0 0 10px;
+}
+.promo-timer-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.promo-timer-box {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  min-width: 64px;
+}
+.promo-timer-box span {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--yellow);
+}
+.promo-timer-box small {
+  display: block;
+  font-size: 11px;
+  opacity: .8;
+  margin-top: 2px;
 }
 
 /* ================= VIDEO ================= */

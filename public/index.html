@@ -35,11 +35,27 @@
     </div>
 
     <div class="price-block">
-      <div class="discount-badge">-__FEATURED_DISCOUNT__%</div>
-      <div class="price-label">Акційна ціна на найбільшу комплектацію Premium (23 деталі)</div>
-      <div class="price-value">__FEATURED_PRICE__ грн <span class="price-old">__FEATURED_OLD_PRICE__ грн</span></div>
-      <button class="btn btn-primary" data-scroll-to="#order-form">ЗАМОВИТИ ЗІ ЗНИЖКОЮ</button>
+      <div class="price-compare">
+        <div class="price-compare-col">
+          <span class="price-compare-label">Звичайна ціна</span>
+          <span class="price-compare-amount price-compare-old">__FEATURED_OLD_PRICE__ грн</span>
+        </div>
+        <div class="price-compare-divider"></div>
+        <div class="price-compare-col">
+          <span class="price-compare-label price-compare-label-new">Акційна ціна</span>
+          <span class="price-compare-amount price-compare-new">__FEATURED_PRICE__ грн</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" data-scroll-to="#order-form">Зробити замовлення</button>
       <p class="btn-sub" style="color:rgba(255,255,255,0.85)"><span class="lock">🔒</span>Оплата при отриманні — без передоплати!</p>
+      <div class="promo-timer">
+        <p class="promo-timer-label">До кінця акції залишилось:</p>
+        <div class="promo-timer-boxes">
+          <div class="promo-timer-box"><span id="timer-hours">00</span><small>годин</small></div>
+          <div class="promo-timer-box"><span id="timer-minutes">00</span><small>хвилин</small></div>
+          <div class="promo-timer-box"><span id="timer-seconds">00</span><small>секунд</small></div>
+        </div>
+      </div>
     </div>
   </section>
 
