@@ -344,10 +344,13 @@
   var timerSeconds = document.getElementById('timer-seconds');
   if (timerHours && timerMinutes && timerSeconds) {
     var pad2 = function (n) { return String(n).padStart(2, '0'); };
-    var PROMO_TIMER_CYCLE_SEC = 4.5 * 3600;
+    // Таймер ніколи не опускається нижче PROMO_TIMER_MIN_SEC: рахує вниз
+    // у вікні [MIN, MIN+WINDOW], а по завершенні вікна стрибає назад нагору.
+    var PROMO_TIMER_MIN_SEC = 3 * 3600;
+    var PROMO_TIMER_WINDOW_SEC = 1 * 3600;
     var updatePromoTimer = function () {
       var nowSec = Math.floor(Date.now() / 1000);
-      var diff = PROMO_TIMER_CYCLE_SEC - (nowSec % PROMO_TIMER_CYCLE_SEC);
+      var diff = PROMO_TIMER_MIN_SEC + (PROMO_TIMER_WINDOW_SEC - (nowSec % PROMO_TIMER_WINDOW_SEC));
       timerHours.textContent = pad2(Math.floor(diff / 3600));
       timerMinutes.textContent = pad2(Math.floor((diff % 3600) / 60));
       timerSeconds.textContent = pad2(diff % 60);
