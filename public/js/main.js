@@ -317,20 +317,21 @@
   }
 
   // ---------------------------------------------------------------------
-  // Таймер акції: щодня скидається опівночі (за часом пристрою клієнта).
+  // Таймер акції: рахує в циклі 6 годин, щоб завжди показувати короткий,
+  // "гарячий" залишок (не добу), і сам перезапускається по колу.
   // ---------------------------------------------------------------------
   var timerHours = document.getElementById('timer-hours');
   var timerMinutes = document.getElementById('timer-minutes');
   var timerSeconds = document.getElementById('timer-seconds');
   if (timerHours && timerMinutes && timerSeconds) {
     var pad2 = function (n) { return String(n).padStart(2, '0'); };
+    var PROMO_TIMER_CYCLE_SEC = 6 * 3600;
     var updatePromoTimer = function () {
-      var now = new Date();
-      var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-      var diff = Math.max(0, midnight - now);
-      timerHours.textContent = pad2(Math.floor(diff / 3600000));
-      timerMinutes.textContent = pad2(Math.floor((diff % 3600000) / 60000));
-      timerSeconds.textContent = pad2(Math.floor((diff % 60000) / 1000));
+      var nowSec = Math.floor(Date.now() / 1000);
+      var diff = PROMO_TIMER_CYCLE_SEC - (nowSec % PROMO_TIMER_CYCLE_SEC);
+      timerHours.textContent = pad2(Math.floor(diff / 3600));
+      timerMinutes.textContent = pad2(Math.floor((diff % 3600) / 60));
+      timerSeconds.textContent = pad2(diff % 60);
     };
     updatePromoTimer();
     setInterval(updatePromoTimer, 1000);
