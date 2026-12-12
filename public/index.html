@@ -185,13 +185,8 @@
         <input type="hidden" id="f-config" name="productId" value="premium">
 
         <div class="field">
-          <label>Кількість</label>
-          <div class="qty-row">
-            <button type="button" class="qty-btn" id="qty-minus" aria-label="Зменшити кількість">−</button>
-            <div class="qty-value" id="qty-value">1</div>
-            <button type="button" class="qty-btn" id="qty-plus" aria-label="Збільшити кількість">+</button>
-          </div>
-          <p class="qty-discount-hint">2 шт — знижка 5% · 3+ шт — знижка 10%</p>
+          <label>Скільки штук берете?</label>
+          <div class="order-qty-grid" id="order-qty-grid" role="group" aria-label="Кількість товару"></div>
         </div>
 
         <div class="field">
@@ -252,6 +247,20 @@
     <span class="s-value">__FEATURED_PRICE__ грн</span>
   </div>
   <button class="btn btn-primary" data-scroll-to="#order-form" style="width:auto;">Замовити</button>
+</div>
+
+<!-- ===================== СОЦІАЛЬНИЙ ДОКАЗ (спливаючі повідомлення) ===================== -->
+<div class="social-proof-stack" id="social-proof-stack" aria-live="polite">
+  <div class="social-toast" id="toast-viewers">
+    <span class="social-toast-ico">👀</span>
+    <span class="social-toast-text">Цей товар зараз переглядають <strong>14</strong> людей</span>
+    <button type="button" class="social-toast-close" aria-label="Закрити повідомлення">×</button>
+  </div>
+  <div class="social-toast" id="toast-purchase">
+    <span class="social-toast-ico">🛍️</span>
+    <span class="social-toast-text"><strong>Щойно замовили!</strong><br>Різдвяний потяг знайшов свого власника 🎄</span>
+    <button type="button" class="social-toast-close" aria-label="Закрити повідомлення">×</button>
+  </div>
 </div>
 
 <!-- ===================== ДАНІ ТОВАРІВ ТА КОНФІГ (вшиваються сервером) ===================== -->

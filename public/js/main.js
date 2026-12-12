@@ -88,7 +88,6 @@
   // ---------------------------------------------------------------------
   // 5. Блок 12: форма замовлення (один товар — Premium)
   // ---------------------------------------------------------------------
-  var qtyValueEl = document.getElementById('qty-value');
   var totalEl = document.getElementById('order-total');
   var discountRowEl = document.getElementById('order-discount-row');
   var discountValueEl = document.getElementById('order-discount');
@@ -116,19 +115,39 @@
     if (photoEl) { photoEl.src = PRODUCT.images.card; photoEl.alt = PRODUCT.fullName; }
   }
 
-  var qtyMinus = document.getElementById('qty-minus');
-  var qtyPlus = document.getElementById('qty-plus');
-  if (qtyMinus) qtyMinus.addEventListener('click', function () {
-    qty = Math.max(1, qty - 1);
-    qtyValueEl.textContent = qty;
-    updateOrderSummary();
-  });
-  if (qtyPlus) qtyPlus.addEventListener('click', function () {
-    qty = Math.min(20, qty + 1);
-    qtyValueEl.textContent = qty;
-    updateOrderSummary();
-  });
+  // Плитки "скільки штук берете" — кожна одразу показує свою підсумкову
+  // ціну з урахуванням знижки за кількість (ті самі пороги, що на сервері).
+  var ORDER_QTY_MAX = 4;
+  var qtyGridEl = document.getElementById('order-qty-grid');
+  function renderOrderQtyPills() {
+    if (!qtyGridEl || !PRODUCT) return;
+    qtyGridEl.innerHTML = '';
+    for (var n = 1; n <= ORDER_QTY_MAX; n++) {
+      var discountPercent = getDiscountPercent(n);
+      var subtotal = PRODUCT.price * n;
+      var total = subtotal - Math.round((subtotal * discountPercent) / 100);
 
+      var pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'qty-pill js-qty-pill';
+      pill.dataset.qty = n;
+      pill.classList.toggle('is-active', n === qty);
+      pill.innerHTML =
+        (discountPercent > 0 ? '<span class="qty-pill-badge">−' + discountPercent + '%</span>' : '') +
+        '<span class="qty-pill-qty">' + n + ' шт</span>' +
+        '<span class="qty-pill-price">' + fmt(total) + '</span>';
+      pill.addEventListener('click', function () {
+        qty = Number(this.dataset.qty);
+        document.querySelectorAll('.js-qty-pill').forEach(function (el) {
+          el.classList.toggle('is-active', Number(el.dataset.qty) === qty);
+        });
+        updateOrderSummary();
+      });
+      qtyGridEl.appendChild(pill);
+    }
+  }
+
+  renderOrderQtyPills();
   updateOrderSummary();
 
   // --- Маска українського номера телефону ---
@@ -336,4 +355,61 @@
     updatePromoTimer();
     setInterval(updatePromoTimer, 1000);
   }
+
+  // ---------------------------------------------------------------------
+  // Соціальний доказ: два спливаючі тости (хтось переглядає / щойно купили),
+  // показуються один раз за сесію, автоматично ховаються через 4с.
+  // ---------------------------------------------------------------------
+  (function initSocialProofToasts() {
+    var toast1 = document.getElementById('toast-viewers');
+    var toast2 = document.getElementById('toast-purchase');
+    if (!toast1 || !toast2) return;
+
+    var STORAGE_KEY = 'tb_socialProofShown';
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY)) return;
+      sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch (e) {}
+
+    function showToast(el) {
+      el.classList.add('is-active');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.classList.add('is-visible');
+        });
+      });
+    }
+
+    function hideToast(el, onHidden) {
+      el.classList.remove('is-visible');
+      setTimeout(function () {
+        el.classList.remove('is-active');
+        if (onHidden) onHidden();
+      }, 350);
+    }
+
+    function runStep(el, onDone) {
+      var autoTimer = setTimeout(function () {
+        hideToast(el, onDone);
+      }, 4000);
+
+      var closeBtn = el.querySelector('.social-toast-close');
+      function onClose() {
+        clearTimeout(autoTimer);
+        if (closeBtn) closeBtn.removeEventListener('click', onClose);
+        hideToast(el, onDone);
+      }
+      if (closeBtn) closeBtn.addEventListener('click', onClose);
+
+      showToast(el);
+    }
+
+    setTimeout(function () {
+      runStep(toast1, function () {
+        setTimeout(function () {
+          runStep(toast2, null);
+        }, 6000);
+      });
+    }, 5000);
+  })();
 })();

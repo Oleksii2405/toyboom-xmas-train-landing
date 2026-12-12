@@ -530,27 +530,37 @@ h2.section-title {
 .field select:focus,
 .field input:focus { outline: 2px solid var(--yellow); }
 
-.qty-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.order-qty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.qty-pill {
+  position: relative;
   background: rgba(255,255,255,0.96);
+  border: 2px solid transparent;
   border-radius: var(--radius-sm);
-  padding: 6px;
-}
-.qty-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: var(--blue-bg);
-  color: var(--blue-dark);
-  font-size: 20px;
-  font-weight: 800;
+  padding: 12px 14px;
+  text-align: left;
   cursor: pointer;
+  transition: border-color .15s ease, transform .15s ease;
 }
-.qty-value { flex: 1; text-align: center; font-weight: 800; font-size: 17px; color: var(--ink); }
-.qty-discount-hint { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 6px; }
+.qty-pill:active { transform: scale(0.98); }
+.qty-pill-badge {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  background: var(--yellow);
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.qty-pill-qty { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
+.qty-pill-price { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-top: 3px; }
+.qty-pill.is-active { border-color: var(--yellow); }
+.qty-pill.is-active .qty-pill-qty { color: var(--blue-dark); }
 
 .order-discount-row {
   display: flex;
@@ -679,4 +689,53 @@ h2.section-title {
 
 @media (min-width: 480px) {
   .hero h1 { font-size: 33px; }
+}
+
+/* ================= SOCIAL PROOF TOASTS ================= */
+.social-proof-stack {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(92vw, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.social-toast {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  pointer-events: auto;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.social-toast.is-active { display: flex; }
+.social-toast.is-active.is-visible { opacity: 1; transform: translateY(0); }
+.social-toast-ico { font-size: 19px; line-height: 1.3; flex: none; }
+.social-toast-text { font-size: 13.5px; line-height: 1.35; flex: 1; padding-top: 1px; color: var(--ink); }
+.social-toast-text strong { font-weight: 800; }
+.social-toast-close {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  margin-left: 2px;
+}
+@media (max-width: 480px) {
+  .social-proof-stack { top: 10px; width: 92vw; }
+  .social-toast { padding: 10px 12px; }
+  .social-toast-text { font-size: 13px; }
 }
