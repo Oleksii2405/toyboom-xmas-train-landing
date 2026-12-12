@@ -3,6 +3,7 @@
 // (/api/order і далі обробляється окремо — через Cloudflare Pages Function у functions/api/order.js)
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -17,6 +18,10 @@ function copyDir(src, dest) {
     if (entry.isDirectory()) copyDir(srcPath, destPath);
     else fs.copyFileSync(srcPath, destPath);
   }
+}
+
+function fileHash(filePath) {
+  return crypto.createHash('md5').update(fs.readFileSync(filePath)).digest('hex').slice(0, 8);
 }
 
 function main() {
@@ -45,6 +50,15 @@ function main() {
     .replace(/__PRIVACY_URL__/g, catalog.privacyPolicyUrl)
     .replace(/__DELIVERY_URL__/g, catalog.deliveryInfoUrl)
     .replace(/__RETURNS_URL__/g, catalog.returnsInfoUrl);
+
+  // Хеш вмісту замість ручного ?v=N: браузер більше ніколи не кешуватиме
+  // стару версію CSS/JS, бо посилання завжди змінюється разом із файлом.
+  const cssHash = fileHash(path.join(DIST_DIR, 'css', 'style.css'));
+  const jsHash = fileHash(path.join(DIST_DIR, 'js', 'main.js'));
+  html = html
+    .replace(/\/css\/style\.css(\?v=\d+)?/, `/css/style.css?v=${cssHash}`)
+    .replace(/\/js\/main\.js(\?v=\d+)?/, `/js/main.js?v=${jsHash}`);
+
   fs.writeFileSync(indexPath, html, 'utf8');
 
   console.log(`dist/ зібрано: ${DIST_DIR}`);
