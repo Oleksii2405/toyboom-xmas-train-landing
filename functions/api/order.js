@@ -199,7 +199,7 @@ const SHARED_LEADS_ENDPOINT =
 // Коротка назва товару саме для спільної таблиці лідів (щоб рядок одразу
 // впізнавався серед заявок з інших лендингів) — не плутати з повною назвою
 // товару (order.productName), яка й далі йде в Telegram/Sheets цього проєкту.
-const SHARED_LEADS_PRODUCT_LABEL = 'Різдвяний потяг, радіус 89 сантиметрів';
+const SHARED_LEADS_PRODUCT_LABEL = 'Різдвяний потяг на ялинку Ø89 см';
 
 async function forwardToSharedLeadsSheet(order) {
   try {
