@@ -10,9 +10,7 @@
   "deliveryInfoUrl": "https://toyboom.com.ua/oplata-i-dostavka/",
   "returnsInfoUrl": "https://toyboom.com.ua/obmin-ta-povernennya/",
   "quantityDiscounts": [
-    { "minQty": 2, "percent": 5 },
-    { "minQty": 3, "percent": 10 },
-    { "minQty": 4, "percent": 15 }
+    { "minQty": 2, "percent": 5 }
   ],
   "products": [
     {

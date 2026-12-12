@@ -117,7 +117,7 @@
 
   // Плитки "скільки штук берете" — кожна одразу показує свою підсумкову
   // ціну з урахуванням знижки за кількість (ті самі пороги, що на сервері).
-  var ORDER_QTY_MAX = 4;
+  var ORDER_QTY_MAX = 2;
   var qtyGridEl = document.getElementById('order-qty-grid');
   function renderOrderQtyPills() {
     if (!qtyGridEl || !PRODUCT) return;
