@@ -196,6 +196,11 @@ async function appendOrderToSheet(order, env) {
 const SHARED_LEADS_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxnwb5TQl5jqQnlHGNjR1PWBjKtaaADlGtBuEUAl2K7d7RPFf-JiUZ-PvrENrd4b_Bz/exec';
 
+// Коротка назва товару саме для спільної таблиці лідів (щоб рядок одразу
+// впізнавався серед заявок з інших лендингів) — не плутати з повною назвою
+// товару (order.productName), яка й далі йде в Telegram/Sheets цього проєкту.
+const SHARED_LEADS_PRODUCT_LABEL = 'Різдвяний потяг, радіус 89 сантиметрів';
+
 async function forwardToSharedLeadsSheet(order) {
   try {
     const res = await fetch(SHARED_LEADS_ENDPOINT, {
@@ -206,7 +211,7 @@ async function forwardToSharedLeadsSheet(order) {
         phone: order.phone,
         qty: order.qty,
         total: order.total,
-        product: order.productName,
+        product: SHARED_LEADS_PRODUCT_LABEL,
         source: 'landing',
       }),
     });
