@@ -234,20 +234,22 @@
   }
 
   // ---------------------------------------------------------------------
-  // 7. Відео: звук + плавна деградація, якщо файлу ще немає
+  // 7. Відео: автозапуск вимагає muted, тож звук вмикаємо сам, без кнопки,
+  //    на першу ж взаємодію користувача зі сторінкою (клік/тап/клавіша) —
+  //    браузери дозволяють розмучування лише після такого жесту.
   // ---------------------------------------------------------------------
   var video = document.getElementById('demo-video');
-  var soundBtn = document.getElementById('sound-toggle');
-  if (video && soundBtn) {
-    soundBtn.addEventListener('click', function () {
-      video.muted = !video.muted;
-      soundBtn.textContent = video.muted ? '🔇' : '🔊';
-      soundBtn.setAttribute('aria-label', video.muted ? 'Увімкнути звук' : 'Вимкнути звук');
-      if (!video.muted) video.play().catch(function () {});
-    });
-    video.addEventListener('error', function () {
-      soundBtn.style.display = 'none';
-    }, true);
+  if (video) {
+    var unmuteOnFirstInteraction = function () {
+      video.muted = false;
+      video.play().catch(function () {});
+      document.removeEventListener('click', unmuteOnFirstInteraction);
+      document.removeEventListener('touchstart', unmuteOnFirstInteraction);
+      document.removeEventListener('keydown', unmuteOnFirstInteraction);
+    };
+    document.addEventListener('click', unmuteOnFirstInteraction);
+    document.addEventListener('touchstart', unmuteOnFirstInteraction);
+    document.addEventListener('keydown', unmuteOnFirstInteraction);
   }
 
   // ---------------------------------------------------------------------
