@@ -190,6 +190,40 @@ async function appendOrderToSheet(order, env) {
   }
 }
 
+// Спільний лід-приймач (Google Apps Script), вже підключений до того самого Google Sheet
+// і Telegram-бота, що й лендинг driftfly.online (той самий бренд, та сама людина приймає заявки).
+// Формат payload — точно той, що шле driftfly: лише product відрізняє товар.
+const SHARED_LEADS_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbxnwb5TQl5jqQnlHGNjR1PWBjKtaaADlGtBuEUAl2K7d7RPFf-JiUZ-PvrENrd4b_Bz/exec';
+
+async function forwardToSharedLeadsSheet(order) {
+  try {
+    const res = await fetch(SHARED_LEADS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        name: order.name,
+        phone: order.phone,
+        qty: order.qty,
+        total: order.total,
+        product: order.productName,
+        source: 'landing',
+      }),
+    });
+    const text = await res.text();
+    let data = {};
+    try {
+      data = JSON.parse(text);
+    } catch {
+      // відповідь не JSON — вважаємо помилкою нижче
+    }
+    if (!data.success) return { ok: false, error: data.message || `HTTP ${res.status}` };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
 async function sendPurchaseEvent({ eventId, order, clientIp, userAgent, fbp, fbc, sourceUrl }, env) {
   if (!env.META_PIXEL_ID || !env.META_CAPI_ACCESS_TOKEN) {
     return { ok: false, skipped: true, reason: 'META_PIXEL_ID / META_CAPI_ACCESS_TOKEN не налаштовані' };
@@ -305,9 +339,10 @@ export async function onRequestPost(context) {
   lastSubmitByIp.set(ip, now);
   if (requestId) seenRequestIds.set(requestId, { orderId, ts: now });
 
-  const [telegramResult, sheetsResult] = await Promise.all([
+  const [telegramResult, sheetsResult, sharedLeadsResult] = await Promise.all([
     sendTelegramOrder(order, env).catch((err) => ({ ok: false, error: err.message })),
     appendOrderToSheet(order, env).catch((err) => ({ ok: false, error: err.message })),
+    forwardToSharedLeadsSheet(order).catch((err) => ({ ok: false, error: err.message })),
   ]);
 
   context.waitUntil(
@@ -325,6 +360,7 @@ export async function onRequestPost(context) {
     integrations: {
       telegram: telegramResult.ok ? 'sent' : telegramResult.skipped ? 'not_configured' : 'error',
       sheets: sheetsResult.ok ? 'sent' : sheetsResult.skipped ? 'not_configured' : 'error',
+      sharedLeadsSheet: sharedLeadsResult.ok ? 'sent' : 'error',
     },
   });
 }
