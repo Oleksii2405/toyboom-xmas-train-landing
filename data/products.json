@@ -1,0 +1,56 @@
+{
+  "currency": "UAH",
+  "shopName": "ToyBoom",
+  "shopUrl": "https://toyboom.com.ua",
+  "instagramUrl": "https://www.instagram.com/toybo_om/",
+  "telegramUrl": "https://t.me/ToyBoomShop",
+  "phone": "+380931054743",
+  "phoneDisplay": "093 105 47 43",
+  "workingHours": "Щодня з 09:00 до 21:00",
+  "privacyPolicyUrl": "https://toyboom.com.ua/polityka-konfidentsiinosti/",
+  "deliveryInfoUrl": "https://toyboom.com.ua/oplata-i-dostavka/",
+  "returnsInfoUrl": "https://toyboom.com.ua/obmin-ta-povernennya/",
+  "quantityDiscounts": [
+    { "minQty": 2, "percent": 5 },
+    { "minQty": 3, "percent": 10 }
+  ],
+  "products": [
+    {
+      "id": "premium",
+      "sku": "P11054",
+      "sourceUrl": "https://toyboom.com.ua/rizdvianyi-potiah-na-yalynku-z-paroiu-svitlom-i-zvukom-23-detali-o89-sm/",
+      "name": "PREMIUM",
+      "fullName": "Різдвяний потяг на ялинку з парою, світлом і звуком, 23 деталі, Ø89 см",
+      "price": 1500,
+      "oldPrice": 2000,
+      "badge": "Хіт продажів",
+      "isBestseller": true,
+      "details": {
+        "pieces": 23,
+        "trackShape": "Кругла",
+        "trackDiameterCm": 89,
+        "mounting": "На ялинці (навколо стовбура) або на підлозі біля основи ялинки",
+        "floorPlacement": true,
+        "light": true,
+        "sound": true,
+        "soundType": "звукові ефекти",
+        "steam": true,
+        "wagons": 3,
+        "control": "Вимикач",
+        "battery": "4 батарейки AA по 1,5 В, не входять до комплекту",
+        "color": "Поїзд зелений",
+        "packageSize": "44,5 × 31,5 × 7,3 см",
+        "trackSections": 8
+      },
+      "images": {
+        "card": "/assets/images/premium-card.webp",
+        "gallery": [
+          "/assets/images/premium-family.webp",
+          "/assets/images/premium-fireworks.webp",
+          "/assets/images/premium-closeup.webp",
+          "/assets/images/premium-topview.webp"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дякуємо за замовлення! — ToyBoom</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-shell ty-wrap">
+  <div class="container">
+    <div class="ty-card">
+      <div class="ty-emoji">🎄</div>
+      <h1>Дякуємо за замовлення! 💙</h1>
+      <p>Ваше замовлення успішно прийнято! Наш менеджер зв'яжеться з вами найближчим часом для підтвердження та уточнення деталей доставки.</p>
+      <p>А поки запрошуємо вас до нашого Instagram, де ще більше цікавих іграшок та ідей для подарунків!</p>
+      <a class="btn btn-primary" href="https://www.instagram.com/toybo_om/" target="_blank" rel="noopener" style="margin-top:14px;">ПЕРЕЙТИ В INSTAGRAM</a>
+      <p style="margin-top:18px;"><a href="/" style="color:var(--blue); font-size:13.5px;">← Повернутися на головну</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var orderId = params.get('order');
+  var eventId = params.get('eventId');
+  var value = parseFloat(params.get('value') || '0');
+  var sku = params.get('sku');
+
+  if (!orderId || !eventId) return;
+
+  var flagKey = 'tb_purchase_fired_' + orderId;
+  if (localStorage.getItem(flagKey)) return; // захист від повторного спрацювання при F5
+
+  fetch('/api/config')
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) {
+      if (!cfg.pixelId) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', cfg.pixelId);
+      fbq('track', 'PageView');
+      fbq('track', 'Purchase', {
+        value: value,
+        currency: 'UAH',
+        content_ids: sku ? [sku] : [],
+        content_type: 'product',
+      }, { eventID: eventId });
+      localStorage.setItem(flagKey, '1');
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
