@@ -242,6 +242,7 @@
   if (video) {
     var unmuteOnFirstInteraction = function () {
       video.muted = false;
+      video.volume = 0.4;
       video.play().catch(function () {});
       document.removeEventListener('click', unmuteOnFirstInteraction);
       document.removeEventListener('touchstart', unmuteOnFirstInteraction);
