@@ -344,7 +344,7 @@
   var timerSeconds = document.getElementById('timer-seconds');
   if (timerHours && timerMinutes && timerSeconds) {
     var pad2 = function (n) { return String(n).padStart(2, '0'); };
-    var PROMO_TIMER_CYCLE_SEC = 6 * 3600;
+    var PROMO_TIMER_CYCLE_SEC = 4.5 * 3600;
     var updatePromoTimer = function () {
       var nowSec = Math.floor(Date.now() / 1000);
       var diff = PROMO_TIMER_CYCLE_SEC - (nowSec % PROMO_TIMER_CYCLE_SEC);
