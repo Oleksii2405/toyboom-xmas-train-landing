@@ -29,6 +29,12 @@ function main() {
   copyDir(PUBLIC_DIR, DIST_DIR);
 
   const catalog = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+  catalog.products.forEach((p) => {
+    if (p.images && p.images.card) {
+      const cardHash = fileHash(path.join(DIST_DIR, p.images.card));
+      p.images.card = `${p.images.card}?v=${cardHash}`;
+    }
+  });
   const featured = catalog.products.find((p) => p.isBestseller) || catalog.products[0];
   const discountPercent = featured.oldPrice
     ? Math.round((1 - featured.price / featured.oldPrice) * 100)
