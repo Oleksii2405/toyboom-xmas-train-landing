@@ -362,7 +362,7 @@ h2.section-title {
   box-shadow: var(--shadow-card);
   background: var(--white);
 }
-.install-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.install-card img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
 .install-card .install-label {
   padding: 10px 12px 14px;
   font-weight: 800;
