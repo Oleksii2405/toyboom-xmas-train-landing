@@ -1,4 +1,7 @@
 node_modules/
 .env
+.dev.vars
+dist/
+.wrangler/
 data/orders.log.jsonl
 .DS_Store
