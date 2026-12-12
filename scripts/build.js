@@ -56,10 +56,12 @@ function main() {
   const cssHash = fileHash(path.join(DIST_DIR, 'css', 'style.css'));
   const jsHash = fileHash(path.join(DIST_DIR, 'js', 'main.js'));
   const videoHash = fileHash(path.join(DIST_DIR, 'assets', 'video', 'train-demo.mp4'));
+  const heroPhotoHash = fileHash(path.join(DIST_DIR, 'assets', 'images', 'premium-family.webp'));
   html = html
     .replace(/\/css\/style\.css(\?v=\d+)?/, `/css/style.css?v=${cssHash}`)
     .replace(/\/js\/main\.js(\?v=\d+)?/, `/js/main.js?v=${jsHash}`)
-    .replace(/\/assets\/video\/train-demo\.mp4(\?v=[a-z0-9]+)?/, `/assets/video/train-demo.mp4?v=${videoHash}`);
+    .replace(/\/assets\/video\/train-demo\.mp4(\?v=[a-z0-9]+)?/, `/assets/video/train-demo.mp4?v=${videoHash}`)
+    .replace(/\/assets\/images\/premium-family\.webp(\?v=[a-z0-9]+)?/g, `/assets/images/premium-family.webp?v=${heroPhotoHash}`);
 
   fs.writeFileSync(indexPath, html, 'utf8');
 
