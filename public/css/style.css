@@ -212,6 +212,7 @@ h2.section-title {
   margin-bottom: 16px;
   box-shadow: var(--shadow-card);
 }
+.price-block .btn-primary { box-shadow: none; }
 .price-compare {
   display: flex;
   align-items: center;
